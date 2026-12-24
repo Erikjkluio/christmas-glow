@@ -1,0 +1,30 @@
+{
+  "name": "christmas-glow",
+  "version": "1.0.0",
+  "description": "Interactive 3D Christmas tree and spiral galaxy with Three.js, GLSL and optional hand tracking.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "node tests/check.mjs"
+  },
+  "keywords": ["three.js", "webgl", "christmas-tree", "particles", "mediapipe"],
+  "author": "Erikjkluio",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}

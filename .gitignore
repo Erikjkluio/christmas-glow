@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+*.log
+.DS_Store
+.env
+.env.*
+.wrangler/
+.vercel/

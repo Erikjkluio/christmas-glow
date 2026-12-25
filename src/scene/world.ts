@@ -6,6 +6,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { particles } from './particles'
 import { atmosphere } from './atmosphere'
+import { celebration } from './celebration'
 
 export function createWorld(canvas: HTMLCanvasElement, notify: (s: string) => void) {
   const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 700
@@ -44,6 +45,7 @@ export function createWorld(canvas: HTMLCanvasElement, notify: (s: string) => vo
   }
   scene.add(particles(mobile, u))
   atmosphere(scene, u, mobile)
+  const effects = celebration(scene, u, mobile)
 
   class ScaledBloom extends UnrealBloomPass {
     override setSize(w: number, h: number) {
@@ -96,6 +98,7 @@ export function createWorld(canvas: HTMLCanvasElement, notify: (s: string) => vo
     resolution(Math.min(devicePixelRatio, mobile ? 1.5 : 2))
   }
   const api = {
+    effects,
     targetMorph: 0,
     speed: 1,
     rotate(delta: number) {
@@ -103,7 +106,7 @@ export function createWorld(canvas: HTMLCanvasElement, notify: (s: string) => vo
     },
     theme(id: number) {
       u.uTheme.value = id
-      u.uGold.value.set([0xffbf6b, 0x94ceff, 0xff91b6][id])
+      u.uGold.value.set([0xffbf6b, 0x94ceff, 0xff91b6, 0xc69aff][id])
     },
     bloom(value: number) {
       bloom.strength = value * 0.24
@@ -153,6 +156,7 @@ export function createWorld(canvas: HTMLCanvasElement, notify: (s: string) => vo
     }
     const age = (t - start) / 1.17
     u.uMeteor.value.set(age, x - 0.54 * age, y - 0.32 * age)
+    effects.update()
     controls.update(dt)
     composer.render(dt)
     raf = requestAnimationFrame(frame)

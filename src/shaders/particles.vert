@@ -30,7 +30,12 @@ void main(){
   bool ribbon = gl_VertexID >= CROWN;
   vec3 col = aColor;
   if(uTheme>.5 && uTheme<1.5) col = mix(vec3(.11,.43,1.),vec3(.88,.99,1.),aColor.b);
-  if(uTheme>1.5) col = mix(vec3(1.,.13,.37),vec3(1.,.87,.84),aColor.b);
+  if(uTheme>1.5 && uTheme<2.5) col = mix(vec3(1.,.13,.37),vec3(1.,.87,.84),aColor.b);
+  if(uTheme>2.5){
+    col=mix(vec3(.25,.045,1.),vec3(.89,.28,1.),aRandom);
+    col=mix(col,vec3(.84,.69,1.),ribbon?.72:aColor.b*.63);
+    col=mix(col,vec3(.19,.34,1.),m*smoothstep(1.5,5.,dist)*.64);
+  }
   if(uTheme<.5) col=mix(col,vec3(.37,.62,1.),m*smoothstep(1.,4.8,dist)*(.42+.58*aRandom));
   float energy = (.25+.75*flicker*flicker)*mix(.8,1.35,aRandom);
   if(aSize>7.) energy*=2.0;

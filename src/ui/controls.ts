@@ -1,5 +1,6 @@
 import type { createWorld } from '../scene/world'
 import { setupHands } from '../gestures/controller'
+import { setupMusic } from './music'
 
 export function setupUI(
   canvas: HTMLCanvasElement,
@@ -17,6 +18,18 @@ export function setupUI(
   }
   date()
   setInterval(date, 30000)
+  setupMusic(notify)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  for (const id of ['rain', 'fireworks'] as const) {
+    const button = el('#' + id)
+    function setEffect(enabled: boolean) {
+      button.setAttribute('aria-pressed', String(enabled))
+      world.effects[id](enabled)
+      if (id === 'fireworks') el('#tap-tip').hidden = !enabled
+    }
+    if (reduced) setEffect(false)
+    button.onclick = () => setEffect(button.getAttribute('aria-pressed') !== 'true')
+  }
 
   function morph(value = 1 - world.targetMorph) {
     world.targetMorph = value
@@ -24,12 +37,14 @@ export function setupUI(
     canvas.setAttribute('aria-label', (value ? '旋转星河' : '发光粒子圣诞树') + '，双击切换形态')
   }
   el('#morph').onclick = () => morph()
-  let tap = 0,
+  let pendingSpark = 0,
+    tap = 0,
     x = 0,
     y = 0,
     down = 0
   canvas.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) {
+      clearTimeout(pendingSpark)
       tap = down = 0
       return
     }
@@ -44,13 +59,25 @@ export function setupUI(
   canvas.addEventListener('pointercancel', () => (tap = down = 0))
   canvas.addEventListener('pointerup', (e) => {
     const now = performance.now()
-    if (e.isPrimary && down && now - down < 330) {
+    if (e.isPrimary && down && !document.hidden && now - down < 330) {
       if (tap && now - tap < 350) {
+        clearTimeout(pendingSpark)
         morph()
         tap = 0
-      } else tap = now
+      } else {
+        tap = now
+        const px = e.clientX / canvas.clientWidth,
+          py = e.clientY / canvas.clientHeight
+        pendingSpark = window.setTimeout(() => world.effects.tap(px, py), 350)
+      }
     }
     down = 0
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearTimeout(pendingSpark)
+      tap = down = 0
+    }
   })
   const settings = el('#settings')
   function panel(open: boolean) {
@@ -68,7 +95,10 @@ export function setupUI(
       e.code === 'Space' &&
       !e.repeat &&
       !el('#preview').matches('[open]') &&
-      !(e.target instanceof HTMLInputElement)
+      !(
+        e.target instanceof HTMLInputElement ||
+        (e.target instanceof HTMLButtonElement && e.target.matches(':focus-visible'))
+      )
     ) {
       e.preventDefault()
       morph()
@@ -92,6 +122,7 @@ export function setupUI(
     (button, index) =>
       (button.onclick = () => {
         world.theme(index)
+        document.documentElement.dataset.palette = String(index)
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)))
       }),
   )

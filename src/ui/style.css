@@ -131,6 +131,68 @@ i {
 .date .icon {
   width: 17px;
 }
+#music {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  pointer-events: auto;
+  margin: -12px -6px -12px 3px;
+}
+#music::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 50%;
+  background: #ffffff08;
+}
+#music .icon {
+  width: 18px;
+  height: 18px;
+}
+#music[aria-pressed='true']::before {
+  background: #ffefce13;
+  box-shadow: 0 0 14px #fdb8652e;
+}
+#music[aria-pressed='true'] .icon,
+#music[aria-pressed='false'] .equalizer {
+  display: none;
+}
+.equalizer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+}
+.equalizer b {
+  background: currentColor;
+  border-radius: 4px;
+  height: 100%;
+  width: 2px;
+  animation: level 0.75s ease-in-out infinite alternate;
+}
+.equalizer b:nth-child(2) {
+  animation-delay: -0.5s;
+}
+.equalizer b:nth-child(3) {
+  animation-delay: -0.9s;
+}
+.equalizer b:nth-child(4) {
+  animation-delay: -0.2s;
+}
+@keyframes level {
+  from {
+    transform: scaleY(0.22);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .equalizer b {
+    animation: none;
+  }
+}
 h1 {
   position: absolute;
   top: 11.5%;
@@ -204,6 +266,9 @@ footer > *:not(.tips) {
 }
 #settings:not([hidden]) + .tips {
   visibility: hidden;
+}
+#tap-tip[hidden] + b {
+  display: none;
 }
 .touch {
   display: none;
@@ -281,7 +346,7 @@ nav i {
 #settings {
   position: absolute;
   bottom: calc(100% - 20px);
-  width: min(350px, 92vw);
+  width: min(378px, 94vw);
   border-radius: 24px;
   padding: 12px 21px 18px;
   font-size: 14px;
@@ -318,12 +383,12 @@ output {
 }
 .themes {
   justify-content: space-between;
-  margin-top: 10px;
+  margin: 2px 0 10px;
 }
 .themes button {
-  width: 32%;
-  font-size: 13px;
-  gap: 6px;
+  width: 24.5%;
+  font-size: clamp(11px, 3.25vw, 13px);
+  gap: 4px;
 }
 .themes button:before {
   content: '';
@@ -337,6 +402,54 @@ output {
 }
 .themes button:nth-child(3):before {
   background: #ff9abc;
+}
+.themes button:nth-child(4):before {
+  background: #ba8cff;
+}
+.effects {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 10px;
+}
+.effects button {
+  flex: 1;
+  gap: 14px;
+  font-size: 13px;
+  background: #ffffff08;
+}
+.effects button::after {
+  content: '';
+  width: 32px;
+  height: 18px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 9px 50%, #d8d8dc 5.5px, transparent 6.5px) #ffffff28;
+}
+.effects button[aria-pressed='true']::after {
+  background: radial-gradient(circle at 23px 50%, #202131 5.5px, transparent 6.5px) var(--gold);
+}
+:root[data-palette='3'] {
+  --gold: #debaff;
+  --ink: #f4eaff;
+}
+[data-palette='3'] h1 {
+  color: #f5e4ff;
+  text-shadow:
+    0 0 10px #e5baff88,
+    0 0 28px #bc6aff70,
+    0 0 55px #8e52ff77;
+}
+[data-palette='3'] #morph {
+  background: linear-gradient(115deg, #f3ddff, #b68bfa);
+  color: #30124a;
+  box-shadow: 0 0 18px #b482fd35;
+}
+[data-palette='3'] .flourish {
+  background: linear-gradient(90deg, transparent, #cc97ffbb);
+}
+[data-palette='3'] .tips b {
+  background: var(--gold);
 }
 .themes button[aria-pressed='true'] {
   background: #fff2;
@@ -435,6 +548,16 @@ dialog a {
   .date .icon {
     width: 14px;
   }
+  #music {
+    margin: -12px -10px -12px -3px;
+  }
+  #music::before {
+    inset: 7px;
+  }
+  #music .icon {
+    width: 15px;
+    height: 15px;
+  }
   nav {
     height: 58px;
     padding: 6px;
@@ -450,11 +573,24 @@ dialog a {
   }
   .tips {
     font-size: 11px;
-    gap: 11px;
+    gap: clamp(5px, 2vw, 11px);
+    letter-spacing: 0.05em;
   }
   footer {
     bottom: calc(16px + env(safe-area-inset-bottom));
     gap: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .date > svg,
+  .date i {
+    display: none;
+  }
+  .date {
+    gap: 5px;
+  }
+  #settings {
+    padding-inline: 12px;
   }
 }
 @media (max-height: 540px) and (orientation: landscape) {

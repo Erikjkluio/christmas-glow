@@ -28,12 +28,29 @@ try {
         rect('h1').left >= 0 &&
         rect('h1').right <= innerWidth + 0.5 &&
         rect('.brand').right < rect('.date').left &&
+        rect('#music').right <= innerWidth &&
+        rect('#music').width >= 44 &&
+        rect('#music').height >= 44 &&
         rect('nav').bottom <= innerHeight &&
         rect('nav').top > rect('h1').bottom &&
         rect('#gesture').height >= 44
       )
     })
     assert.ok(ok, width + ' layout')
+    await p.tap('#prefs')
+    assert.ok(
+      await p.evaluate(() => {
+        const box = document.querySelector('#settings')
+        const bounds = box.getBoundingClientRect()
+        return (
+          bounds.top >= 0 &&
+          bounds.bottom <= document.querySelector('nav').getBoundingClientRect().top &&
+          box.scrollWidth <= box.clientWidth
+        )
+      }),
+      width + ' settings',
+    )
+    await p.tap('#close')
     console.log(width, height, 'ok')
   }
   if (!(await p.evaluate(() => window.isSecureContext))) {

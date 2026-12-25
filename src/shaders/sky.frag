@@ -1,5 +1,5 @@
 uniform sampler2D uNoise;
-uniform float uAspect,uTime,uMorph;
+uniform float uAspect,uTime,uMorph,uTheme;
 uniform vec3 uMeteor;
 varying vec2 vUv;
 
@@ -21,6 +21,10 @@ void main(){
   vec3 col=vec3(.0027,.006,.017)+vec3(.016,.044,.112)*cloud;
   col+=vec3(.002,.009,.029)*exp(-5.*dot(p,p));
   col+=vec3(.004,.009,.022)*exp(-abs(p.y+.255)*15.)*(1.-uMorph);
+  if(uTheme>2.5){
+    col=vec3(col.b*.43,col.g*.56,col.b*1.26);
+    col+=vec3(.05,.004,.045)*cloud*band;
+  }
   col*=1.-.77*smoothstep(.21,.83,length(vec2(vUv.x-.5,p.y)*vec2(1.,1.25)));
   col+=.0008*(texture2D(uNoise,gl_FragCoord.xy/256.).r-.5);
   if(uMeteor.x>0.&&uMeteor.x<1.){

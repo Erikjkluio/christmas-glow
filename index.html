@@ -29,6 +29,14 @@
             <path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1" />
           </svg>
           <span>12.25</span><i></i><span id="countdown"></span>
+          <button id="music" aria-label="播放音乐" title="播放音乐" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 17.5V5l11-2v12.5M9 9l11-2" />
+              <ellipse cx="6" cy="18" rx="3" ry="2.4" />
+              <ellipse cx="17" cy="16" rx="3" ry="2.4" />
+            </svg>
+            <span class="equalizer" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+          </button>
         </div>
       </header>
       <h1><span class="flourish"></span>Merry Christmas<span class="flourish"></span></h1>
@@ -40,7 +48,13 @@
       <div id="message" role="status" hidden></div>
       <footer>
         <section id="settings" hidden aria-label="画面设置">
-          <div class="panel-title">画面设置<button id="close" aria-label="关闭设置">×</button></div>
+          <div class="panel-title">场景设置<button id="close" aria-label="关闭设置">×</button></div>
+          <div class="themes" role="group" aria-label="配色">
+            <button aria-pressed="true" data-theme="0">香槟金</button>
+            <button aria-pressed="false" data-theme="1">冰雪蓝</button>
+            <button aria-pressed="false" data-theme="2">玫瑰粉</button>
+            <button aria-pressed="false" data-theme="3">星云紫</button>
+          </div>
           <label
             >辉光强度<input
               id="bloom"
@@ -68,15 +82,20 @@
               step=".1"
               value="1" /><output></output
           ></label>
-          <div class="themes">
-            <button aria-pressed="true" data-theme="0">香槟金</button>
-            <button aria-pressed="false" data-theme="1">冰雪蓝</button>
-            <button aria-pressed="false" data-theme="2">玫瑰粉</button>
+          <label
+            >音乐音量<input id="volume" type="range" min="0" max="100" step="1" value="55" /><output
+              >55%</output
+            ></label
+          >
+          <div class="effects">
+            <button id="rain" aria-pressed="true">流星雨</button>
+            <button id="fireworks" aria-pressed="true">烟花</button>
           </div>
         </section>
         <div class="tips">
           <span>拖动旋转</span><b></b><span class="desktop">滚轮缩放</span
-          ><span class="touch">双指缩放</span><b></b><span>双击切换形态</span>
+          ><span class="touch">双指缩放</span><b></b><span id="tap-tip">轻点放烟花</span><b></b
+          ><span>双击切换</span>
         </div>
         <nav aria-label="场景工具">
           <button id="morph">
